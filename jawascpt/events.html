@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML events</title>
+</head>
+<body>
+    <div>
+        <h1>Amazing images</h1>
+        <ul>
+            <li>...</li>
+        </ul>
+    </div>
+</body>
+<script>
+    // old approach
+    // document.getElementById('owl').onclick = function (){
+    //     alert('owl clicked')
+    // }
+    // annother attachEvent()
+    // jQuery - On
+
+    // read this
+    // type ,timeStamp, defaultPrevented
+    // target, toElement, scrElement, currentTarget
+    // clientX, ClientY, screenX, screenY 
+    // altKey, ctrlKey, shiltKey, keyCode
+
+    // document.getElementById('images').addEventListener('click',function (e){
+    //     console.log('Clicked inside the Ul');   
+    // },false)
+    // document.getElementById('owl').addEventListener('click',function (e){
+    //     console.log('Clicked owl');  
+    //     e.stopPropagation()      
+    // },false)
+    
+    // document.getElementById('google'),addEventListener('click',function(e){
+    //     e.preventDefault()
+    //     e.stopPropagation()
+    //     console.log("google clicked");
+    // },false)
+
+
+    document.querySelector('#images').addEventListener('click', function(e){
+        console.log(e.target.tagName);
+        if (e.target.tagName === 'IMG') {
+            console.log(e.target.value);
+            let removeIt = e.target.parentNode
+            removeIt.remove()
+        }
+        
+        // removeIt.parentNode.removeChild(removeIt)
+    },false)
+
+
+</script  >
+</html>
